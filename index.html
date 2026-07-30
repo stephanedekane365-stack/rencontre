@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Une lettre pour toi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient-hearts" aria-hidden="true"></div>
+
+    <main class="stage" id="stage">
+      <section class="screen screen-0 active" id="screen-0">
+        <div class="glass-card content-card welcome-card">
+          <div class="card-header">
+            <p class="eyebrow">Bienvenue ❤️</p>
+            <h2>Avant de repondre a ton invitation, indique le numéro WhatsApp sur lequel tu souhaites que la personne recoive ta réponse.</h2>
+          </div>
+          <div class="phone-form">
+            <div class="input-row">
+              <label for="phonePrefix">Indicatif</label>
+              <select id="phonePrefix" class="phone-prefix">
+                <option value="+237">+237</option>
+                <option value="+33">+33</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+49">+49</option>
+              </select>
+            </div>
+            <div class="input-row">
+              <label for="phoneInput">Numéro WhatsApp</label>
+              <input type="tel" id="phoneInput" placeholder="6 00 00 00 00" inputmode="tel">
+            </div>
+            <p class="error-text" id="phoneError"></p>
+          </div>
+          <button class="btn btn-primary btn-full" id="savePhoneBtn">Continuer</button>
+        </div>
+      </section>
+
+      <section class="screen screen-1" id="screen-1">
+        <div class="hero-card glass-card">
+          <div class="envelope-wrap" id="envelopeWrap">
+            <div class="flap"></div>
+            <div class="body">
+              <div class="letter" id="letter">
+                <span>Une lettre t'attend...</span>
+              </div>
+            </div>
+          </div>
+          <div class="screen-copy">
+            <p class="eyebrow">💌</p>
+            <h1>Une lettre t'attend...</h1>
+            <button class="btn btn-primary" id="openLetterBtn">Toucher la lettre</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-2" id="screen-2">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <p class="eyebrow">Pour toi ❤️</p>
+            <h2>J'ai une petite question...</h2>
+            <p class="question">Ça te dit qu'on se voie ?</p>
+          </div>
+          <p class="hint">(Le bouton "Non" est très têtu 😌)</p>
+          <div class="choice-row">
+            <button class="btn btn-secondary" id="noBtn">Non</button>
+            <button class="btn btn-primary btn-large" id="yesBtn">Oui ❤️</button>
+          </div>
+          <p class="response-text" id="responseText">Tu es sûre ? 🥺</p>
+        </div>
+      </section>
+
+      <section class="screen screen-3" id="screen-3">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <p class="eyebrow">Parfait ❤️</p>
+            <h2>Quel jour te conviendrait ?</h2>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <button class="btn btn-primary btn-full" id="chooseDateBtn" disabled>Confirmer le jour</button>
+        </div>
+      </section>
+
+      <section class="screen screen-4" id="screen-4">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <h2>À quelle heure aimerais-tu qu'on se voie ?</h2>
+          </div>
+          <div class="time-picker">
+            <label for="meetingTime">Choisir une heure</label>
+            <input type="time" id="meetingTime" value="19:30">
+          </div>
+          <button class="btn btn-primary btn-full" id="chooseTimeBtn">Confirmer l'heure</button>
+        </div>
+      </section>
+
+      <section class="screen screen-5" id="screen-5">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <p class="eyebrow">Choisis un lieu</p>
+            <h2>Où aimerais-tu qu'on se voie ?</h2>
+          </div>
+          <div class="location-grid" id="locationGrid">
+            <button class="location-card" data-location="Café ☕">Café</button>
+            <button class="location-card" data-location="Restaurant 🍽️">Restaurant</button>
+            <button class="location-card" data-location="Parc 🌳">Parc</button>
+            <button class="location-card" data-location="Maison 🏠">Maison</button>
+            <button class="location-card" data-location="Centre commercial 🛍️">Centre commercial</button>
+            <button class="location-card" data-location="Surprise 🎁">Surprise</button>
+          </div>
+          <button class="btn btn-primary btn-full" id="chooseLocationBtn" disabled>Confirmer le lieu</button>
+        </div>
+      </section>
+
+      <section class="screen screen-6" id="screen-6">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <p class="eyebrow">Tu veux me laisser un petit message ? ❤️</p>
+            <textarea id="messageInput" placeholder="Écris ce que tu veux..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" id="chooseMessageBtn">Envoyer le message</button>
+        </div>
+      </section>
+
+      <section class="screen screen-7" id="screen-7">
+        <div class="glass-card content-card">
+          <div class="card-header">
+            <p class="eyebrow">Encore une petite chose...</p>
+            <h2>Ton prénom ❤️</h2>
+          </div>
+          <input type="text" id="nameInput" placeholder="Ton prénom ici" autocomplete="given-name">
+          <button class="btn btn-primary btn-full" id="chooseNameBtn">C'est parti</button>
+        </div>
+      </section>
+
+      <section class="screen screen-8" id="screen-8">
+        <div class="glass-card content-card final-card">
+          <div class="celebration" id="celebration"></div>
+          <p class="eyebrow">❤️ C'est noté ❤️</p>
+          <h2>J'ai vraiment hâte ❤️</h2>
+          <div class="summary-list" id="summaryList"></div>
+          <button class="btn btn-primary btn-full" id="whatsAppBtn">💬 Envoyer ma réponse sur WhatsApp</button>
+          <div class="settings-row">
+            <button class="btn btn-secondary" id="editPhoneBtn">⚙️ Modifier mon numéro WhatsApp</button>
+            <button class="btn btn-secondary" id="deletePhoneBtn">🗑️ Supprimer mon numéro</button>
+          </div>
+          <p class="final-note">À très bientôt ❤️</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
